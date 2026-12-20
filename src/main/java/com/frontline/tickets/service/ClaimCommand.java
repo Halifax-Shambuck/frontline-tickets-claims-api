@@ -6,9 +6,13 @@ public record ClaimCommand(TicketTypeRef ticketType, String idempotencyKey, Stri
 
     private static final String SEPARATOR = "|";
 
-    // Trim and lowercase so " Ama@Example.com" and "ama@example.com" count as the same purchase.
+    // One canonical email for both storage and the retry fingerprint, so " Ama@Example.com" and
+    // "ama@example.com" are the same purchase and the same recorded buyer.
+    String normalisedEmail() {
+        return buyerEmail.trim().toLowerCase(Locale.ROOT);
+    }
+
     String canonicalForm() {
-        return ticketType.ticketTypeId() + SEPARATOR
-                + buyerEmail.trim().toLowerCase(Locale.ROOT);
+        return ticketType.ticketTypeId() + SEPARATOR + normalisedEmail();
     }
 }

@@ -12,6 +12,7 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicReference;
 
 /**
  * Remembers Idempotency-Keys for a limited time. Only these records expire; claims never do.
@@ -21,8 +22,11 @@ public class IdempotencyRepository {
 
     // Client retries happen within seconds or minutes; a day bounds memory with a wide margin.
     public static final Duration TTL = Duration.ofHours(24);
+    // The full scan is O(n), so it runs at most once per interval instead of on every claim.
+    public static final Duration SWEEP_INTERVAL = Duration.ofMinutes(1);
 
     private final Map<IdempotencyScope, IdempotencyRecord> store = new ConcurrentHashMap<>();
+    private final AtomicReference<Instant> nextSweepAt = new AtomicReference<>(Instant.MIN);
     private final Clock clock;
 
     public IdempotencyRepository(Clock clock) {
@@ -37,7 +41,8 @@ public class IdempotencyRepository {
     public Optional<IdempotencyRecord> reserve(IdempotencyScope scope,
                                                RequestFingerprint fingerprint) {
         Instant now = clock.instant();
-        purgeExpired(now);
+        evictIfExpired(scope, now);
+        sweepIfDue(now);
         return Optional.ofNullable(store.putIfAbsent(scope, new InProgress(fingerprint, now)));
     }
 
@@ -51,15 +56,31 @@ public class IdempotencyRepository {
                 (key, current) -> current instanceof InProgress ? null : current);
     }
 
-    private void purgeExpired(Instant now) {
-        store.values().removeIf(entry -> !now.isBefore(entry.createdAt().plus(TTL)));
+    // O(1): the caller's own key is always checked, so expiry never depends on the sweep.
+    private void evictIfExpired(IdempotencyScope scope, Instant now) {
+        store.computeIfPresent(scope, (key, current) -> isExpired(current, now) ? null : current);
     }
 
+    // Reclaims memory held by other expired keys; compareAndSet lets one caller per interval scan.
+    private void sweepIfDue(Instant now) {
+        Instant due = nextSweepAt.get();
+        if (now.isBefore(due) || !nextSweepAt.compareAndSet(due, now.plus(SWEEP_INTERVAL))) {
+            return;
+        }
+        store.values().removeIf(entry -> isExpired(entry, now));
+    }
+
+    private static boolean isExpired(IdempotencyRecord entry, Instant now) {
+        return !now.isBefore(entry.createdAt().plus(TTL));
+    }
+
+    // The key is never put into messages: it identifies a purchase and messages reach logs.
     private static IdempotencyRecord completeInProgress(IdempotencyScope scope,
                                                         IdempotencyRecord current, Long claimId) {
         if (current instanceof InProgress inProgress) {
             return inProgress.complete(claimId);
         }
-        throw new IllegalStateException("No in-progress reservation for key in " + scope);
+        throw new IllegalStateException(
+                "No in-progress reservation for a key on ticket type " + scope.ticketTypeId());
     }
 }

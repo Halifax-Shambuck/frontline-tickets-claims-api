@@ -68,6 +68,15 @@ class ClaimServiceTest {
     }
 
     @Test
+    void storesTheSameNormalisedEmailThatTheRetryFingerprintUses() {
+        ClaimResponse claim = service.claim(command(newKey(), " Ama@Example.COM ")).claim();
+
+        assertAll(
+                () -> assertEquals(AMA, claim.buyerEmail()),
+                () -> assertEquals(AMA, claims.findById(claim.id()).orElseThrow().buyerEmail()));
+    }
+
+    @Test
     void identicalRetryReplaysTheSameClaimWithoutIssuingAnother() {
         String key = newKey();
         ClaimResponse first = service.claim(command(key, AMA)).claim();

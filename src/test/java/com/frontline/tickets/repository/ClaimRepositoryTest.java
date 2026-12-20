@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -21,13 +22,15 @@ class ClaimRepositoryTest {
 
     private static final Instant AT = Instant.parse("2026-12-20T10:00:00Z");
     private static final int CONCURRENT_CALLERS = 20;
+    private static final int CAPACITY = 5;
+    private static final int UNLIMITED = Integer.MAX_VALUE;
 
     private final ClaimRepository claims = new ClaimRepository();
 
     @Test
     void appendAssignsSequentialIds() {
-        Claim first = claims.append(issue(3L, "ama@example.com"));
-        Claim second = claims.append(issue(3L, "kofi@example.com"));
+        Claim first = append(issue(3L, "ama@example.com"));
+        Claim second = append(issue(3L, "kofi@example.com"));
 
         assertAll(
                 () -> assertEquals(1L, first.id()),
@@ -40,9 +43,53 @@ class ClaimRepositoryTest {
         Claim withId = issue(3L, "ama@example.com").withId(7L);
 
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> claims.append(withId));
+                () -> claims.appendWithinCapacity(withId, UNLIMITED));
 
         assertEquals("A new claim must not have an id, got 7", error.getMessage());
+    }
+
+    @Test
+    void appendWithinCapacityRefusesOnceTheTicketTypeIsFullAndStoresNothing() {
+        for (int i = 0; i < CAPACITY; i++) {
+            claims.appendWithinCapacity(issue(3L, "buyer" + i + "@example.com"), CAPACITY);
+        }
+
+        Optional<Claim> refused =
+                claims.appendWithinCapacity(issue(3L, "late@example.com"), CAPACITY);
+
+        assertAll(
+                () -> assertTrue(refused.isEmpty()),
+                () -> assertEquals(CAPACITY, claims.findByTicketTypeId(3L).size()));
+    }
+
+    @Test
+    void appendWithinCapacityCountsOnlyIssuedClaimsOfThatType() {
+        Claim toCancel = append(issue(3L, "ama@example.com"));
+        append(issue(1L, "other@example.com"));
+        claims.recordTransition(toCancel.id(), claim -> claim.cancel(AT.plusSeconds(60)));
+
+        Optional<Claim> resold = claims.appendWithinCapacity(issue(3L, "kofi@example.com"), 1);
+
+        assertTrue(resold.isPresent());
+    }
+
+    @Test
+    void concurrentAppendsNeverExceedCapacity() throws Exception {
+        List<Callable<Optional<Claim>>> buyers = new ArrayList<>();
+        for (int i = 0; i < CONCURRENT_CALLERS; i++) {
+            Claim claim = issue(3L, "buyer" + i + "@example.com");
+            buyers.add(() -> claims.appendWithinCapacity(claim, CAPACITY));
+        }
+
+        long stored = 0;
+        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (Future<Optional<Claim>> result : executor.invokeAll(buyers)) {
+                stored += result.get().isPresent() ? 1 : 0;
+            }
+        }
+
+        assertEquals(CAPACITY, stored);
+        assertEquals(CAPACITY, claims.countIssued(3L));
     }
 
     @Test
@@ -52,18 +99,18 @@ class ClaimRepositoryTest {
 
     @Test
     void findByTicketTypeIdReturnsOnlyThatTypeOldestFirst() {
-        Claim first = claims.append(issue(3L, "ama@example.com"));
-        claims.append(issue(1L, "other@example.com"));
-        Claim third = claims.append(issue(3L, "kofi@example.com"));
+        Claim first = append(issue(3L, "ama@example.com"));
+        append(issue(1L, "other@example.com"));
+        Claim third = append(issue(3L, "kofi@example.com"));
 
         assertEquals(List.of(first, third), claims.findByTicketTypeId(3L));
     }
 
     @Test
     void countIssuedIgnoresCancelledClaimsAndOtherTypes() {
-        claims.append(issue(3L, "ama@example.com"));
-        Claim toCancel = claims.append(issue(3L, "kofi@example.com"));
-        claims.append(issue(1L, "other@example.com"));
+        append(issue(3L, "ama@example.com"));
+        Claim toCancel = append(issue(3L, "kofi@example.com"));
+        append(issue(1L, "other@example.com"));
 
         claims.recordTransition(toCancel.id(), claim -> claim.cancel(AT.plusSeconds(60)));
 
@@ -72,7 +119,7 @@ class ClaimRepositoryTest {
 
     @Test
     void recordTransitionStoresTheExtendedHistory() {
-        Claim issued = claims.append(issue(3L, "ama@example.com"));
+        Claim issued = append(issue(3L, "ama@example.com"));
 
         claims.recordTransition(issued.id(), claim -> claim.cancel(AT.plusSeconds(60)));
 
@@ -84,7 +131,7 @@ class ClaimRepositoryTest {
 
     @Test
     void recordTransitionRefusesToRewriteHistory() {
-        Claim issued = claims.append(issue(3L, "ama@example.com"));
+        Claim issued = append(issue(3L, "ama@example.com"));
         claims.recordTransition(issued.id(), claim -> claim.cancel(AT.plusSeconds(60)));
 
         IllegalStateException error = assertThrows(IllegalStateException.class,
@@ -106,7 +153,7 @@ class ClaimRepositoryTest {
 
     @Test
     void concurrentCancellationsOfOneClaimAppendExactlyOneTransition() throws Exception {
-        Claim issued = claims.append(issue(3L, "ama@example.com"));
+        Claim issued = append(issue(3L, "ama@example.com"));
         List<Callable<Claim>> cancellations = new ArrayList<>();
         for (int i = 0; i < CONCURRENT_CALLERS; i++) {
             Instant at = AT.plusSeconds(i + 1);
@@ -120,6 +167,10 @@ class ClaimRepositoryTest {
         }
 
         assertEquals(2, claims.findById(issued.id()).orElseThrow().history().size());
+    }
+
+    private Claim append(Claim claim) {
+        return claims.appendWithinCapacity(claim, UNLIMITED).orElseThrow();
     }
 
     private static Claim issue(Long ticketTypeId, String email) {

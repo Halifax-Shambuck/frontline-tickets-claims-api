@@ -64,6 +64,16 @@ class ClaimApiTest {
     }
 
     @Test
+    void buyerEmailIsStoredLowercased() throws Exception {
+        claim(newKey(), "{\"buyerEmail\":\"Ama@Example.COM\"}")
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.buyerEmail").value("ama@example.com"));
+
+        mockMvc.perform(get(CLAIMS + "/1"))
+                .andExpect(jsonPath("$.buyerEmail").value("ama@example.com"));
+    }
+
+    @Test
     void responseNeverExposesIdempotencyInternals() throws Exception {
         claim(newKey(), AMA)
                 .andExpect(jsonPath("$.idempotencyKey").doesNotExist())

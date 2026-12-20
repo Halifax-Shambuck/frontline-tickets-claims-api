@@ -9,7 +9,7 @@ mvn test -Dtest=OpenApiSpecDriftTest -Dopenapi.update=true   # regenerate docs/o
 ## Result
 - **Baseline** (starter, `docs/baseline-test-output.txt`): 12 run, 0 failures. Run twice, so the
   result is deterministic.
-- **Final** (`docs/final-test-output.txt`): 122 run, **0 failures, 0 errors, 1 skipped**.
+- **Final** (`docs/final-test-output.txt`): 135 run, **0 failures, 0 errors, 1 skipped**.
   - The skipped test is the spec *writer*, which runs only with `-Dopenapi.update=true`.
   - The original 12 tests still pass, and their files are byte-identical to the starter.
 
@@ -17,17 +17,18 @@ mvn test -Dtest=OpenApiSpecDriftTest -Dopenapi.update=true   # regenerate docs/o
 
 | Test class | Kind | Proves |
 |---|---|---|
-| `ClaimApiTest` (30) | HTTP contract via MockMvc, with a fresh seeded context per test | See the breakdown below |
-| `ClaimServiceTest` (24) | Sociable unit tests: real repositories, real `TicketTypeService`, controlled `Clock`, no mocks | See the breakdown below |
-| `ClaimRepositoryTest` (9) | Unit | Sequential ids; no id allowed on append; filtering and order; `countIssued` ignores cancelled claims; the history can only grow; **20 concurrent cancels → exactly 2 history entries** |
-| `IdempotencyRepositoryTest` (14) | Unit | Reserve, complete and release semantics; a completed key is never released; the TTL boundary at 86399s (held) and 86400s (expired); **50 concurrent reservations → 1 winner** |
-| `ClaimTest`, `RequestFingerprintTest`, `IdempotencyScopeTest` (22) | Unit | Immutability and defensive copies; cancelling twice is a no-op; the official SHA-256 test vector; input validation |
+| `ClaimApiTest` (31) | HTTP contract via MockMvc, with a fresh seeded context per test | See the breakdown below |
+| `ClaimServiceTest` (25) | Sociable unit tests: real repositories, real `TicketTypeService`, controlled `Clock`, no mocks | See the breakdown below |
+| `ClaimRepositoryTest` (12) | Unit | Sequential ids; no id allowed on append; **`appendWithinCapacity` refuses when full and stores nothing**; a cancelled claim frees its seat; **20 concurrent appends on capacity 5 → exactly 5 stored**; filtering and order; `countIssued` ignores cancelled claims; the history can only grow; **20 concurrent cancels → exactly 2 history entries** |
+| `IdempotencyRepositoryTest` (14) | Unit | Reserve, complete and release semantics; a completed key is never released; error messages never contain the key; the TTL boundary at 86399s (held) and 86400s (expired); **50 concurrent reservations → 1 winner** |
+| `ClaimTest`, `RequestFingerprintTest`, `IdempotencyScopeTest` (30) | Unit | Immutability and defensive copies; cancelling twice is a no-op; the official SHA-256 test vector; **keys accepted at 16 and 128 characters, rejected at 15, 129 and 100,000 characters and with blank or non-URL-safe characters** |
 | `GlobalExceptionHandlerTest` (9) | Unit | Each domain exception gives its status and `code`; every `ErrorCode` gives its status |
 | `OpenApiSpecDriftTest` (1 + 1 writer) | Contract | `docs/openapi.yaml` equals the generated spec. It fails with a regenerate command on drift or when the file is missing, and tolerates CRLF line endings |
 | `EventApiTest`, `TicketTypeApiTest` (12) | Existing contract | Unchanged and green |
 
-**`ClaimApiTest` (30) proves:**
+**`ClaimApiTest` (31) proves:**
 - the happy path: 201 + Location + body, with no `Idempotent-Replayed` header
+- a mixed-case email is stored and returned lowercased
 - **an identical retry: 201, the same id and Location, `Idempotent-Replayed: true`, and still 1
   claim**
 - the error paths:
@@ -46,8 +47,9 @@ mvn test -Dtest=OpenApiSpecDriftTest -Dopenapi.update=true   # regenerate docs/o
 - capacity changed through the existing PUT *between* requests is honoured, whether raised or
   lowered
 
-**`ClaimServiceTest` (24) proves:**
-- the business rules at service level: issue, replay, case-insensitive email matching, 422,
+**`ClaimServiceTest` (25) proves:**
+- the business rules at service level: issue, replay, case-insensitive email matching, the stored
+  email being the same normalised form the fingerprint uses, 422,
   in-flight 409 via the public `reserve()` seam, and sold out
 - that a sold-out attempt releases its key
 - that keys are scoped per ticket type
@@ -60,19 +62,26 @@ Each mutant was applied temporarily, the tests were run, and the original code w
 
 | Mutant | Result |
 |---|---|
-| Remove the per-ticket-type capacity lock | Concurrency test **failed 5 of 5 runs** |
+| Remove the per-ticket-type capacity lock (originally in the service) | Concurrency test **failed 5 of 5 runs** |
+| Remove the lock from `ClaimRepository.appendWithinCapacity` (after the hygiene fix) | Repository and service concurrency tests **failed 3 of 3 runs** |
 | Remove the "already cancelled → return this" guard | **4 tests failed** across model, repository, service and API |
 | Change an OpenAPI annotation | Drift test **failed** with the regenerate message |
 
 ### Coverage (JaCoCo 0.8.14, run from the CLI; the pom is unchanged)
-- **New claim code:** `ClaimService` 54/54 lines and 6/6 branches. `ClaimRepository`,
-  `IdempotencyRepository` and `ClaimController` are at 100% of lines and branches.
+- **New claim code:** `ClaimRepository` 33/33 lines and 8/8 branches, `IdempotencyRepository`
+  28/28 and 12/12, `IdempotencyScope` 6/6 and 4/4, `ClaimController` 18/18 and 2/2, and
+  `ClaimService` 49/50 lines and 4/4 branches.
 - **Not covered, deliberately:**
   - `RequestFingerprint`: the `NoSuchAlgorithmException` catch. Every JVM must ship SHA-256, so
     this branch cannot be reached.
   - `GlobalExceptionHandler.parameterName`: the fallbacks for a constrained parameter that is not a
     header, and for `@RequestHeader(name=...)`. No current endpoint has either. They are defensive.
   - `Claim`: the `history == null` constructor guard.
+  - `ClaimService.loadIssued`: the "idempotency record points at a missing claim" guard. Claims are
+    never deleted, so a completed key always finds its claim. It is defensive.
+  - `IdempotencyRepository`'s periodic sweep is executed by the tests (both branches), but its
+    effect is memory reclamation only, which the public API cannot observe. Expiry itself is
+    tested through the per-key check, which runs on every reserve.
   - Starter code (`EventService`, the existing controllers, `TicketsApiApplication.main`): one line
     each that the starter's own tests never reached. This is pre-existing.
 

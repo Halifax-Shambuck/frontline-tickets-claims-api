@@ -20,9 +20,6 @@ import org.springframework.stereotype.Service;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.locks.ReentrantLock;
 
 /**
  * Owns the claim business rules: a ticket is never issued twice for one Idempotency-Key, and a
@@ -35,7 +32,6 @@ public class ClaimService {
     private final ClaimRepository claims;
     private final IdempotencyRepository idempotencyKeys;
     private final Clock clock;
-    private final Map<Long, ReentrantLock> capacityLocks = new ConcurrentHashMap<>();
 
     public ClaimService(TicketTypeService ticketTypes, ClaimRepository claims,
                         IdempotencyRepository idempotencyKeys, Clock clock) {
@@ -111,20 +107,13 @@ public class ClaimService {
         }
     }
 
-    // Count-then-append is check-then-act, so it runs under one lock per ticket type.
+    // The service owns the rule (which capacity, and what "full" means to the client); the
+    // repository makes the count-and-append atomic.
     private Claim issueWithinCapacity(TicketTypeResponse ticketType, ClaimCommand command) {
-        ReentrantLock lock =
-                capacityLocks.computeIfAbsent(ticketType.id(), id -> new ReentrantLock());
-        lock.lock();
-        try {
-            if (claims.countIssued(ticketType.id()) >= ticketType.capacity()) {
-                throw new SoldOutException(ticketType.id(), ticketType.capacity());
-            }
-            return claims.append(Claim.issue(ticketType.eventId(), ticketType.id(),
-                    command.buyerEmail().trim(), clock.instant()));
-        } finally {
-            lock.unlock();
-        }
+        Claim claim = Claim.issue(ticketType.eventId(), ticketType.id(),
+                command.normalisedEmail(), clock.instant());
+        return claims.appendWithinCapacity(claim, ticketType.capacity())
+                .orElseThrow(() -> new SoldOutException(ticketType.id(), ticketType.capacity()));
     }
 
     private ClaimResponse loadIssued(Long claimId) {

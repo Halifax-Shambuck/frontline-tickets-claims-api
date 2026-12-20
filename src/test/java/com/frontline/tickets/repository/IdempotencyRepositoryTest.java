@@ -23,6 +23,7 @@ import java.util.concurrent.Future;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -85,7 +86,10 @@ class IdempotencyRepositoryTest {
         IllegalStateException error = assertThrows(IllegalStateException.class,
                 () -> keys.complete(SCOPE, 7L));
 
-        assertEquals("No in-progress reservation for key in " + SCOPE, error.getMessage());
+        assertAll(
+                () -> assertEquals("No in-progress reservation for a key on ticket type 3",
+                        error.getMessage()),
+                () -> assertFalse(error.getMessage().contains(SCOPE.key())));
     }
 
     @Test

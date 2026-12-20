@@ -660,7 +660,8 @@ components:
         buyerEmail:
           type: string
           format: email
-          description: Buyer's email; compared case-insensitively for retries
+          description: Buyer's email; trimmed and lowercased before it is stored and
+            before retries are compared
           example: ama@example.com
           maxLength: 254
           minLength: 0

@@ -53,7 +53,7 @@ Event 1──* TicketType 1──* Claim 1──* ClaimTransition (ISSUED, CANCE
 - `id`
 - `eventId`
 - `ticketTypeId`
-- `buyerEmail`
+- `buyerEmail`: stored trimmed and lowercased, the same form the retry fingerprint uses
 - `status` (`ISSUED` | `CANCELLED`)
 - `history`: a list of `{status, at}` that only ever grows
 
@@ -109,6 +109,8 @@ machine-readable `code` tells them apart.
 - **Lifetime:** the browser generates a key (a UUIDv4 is recommended) **once per purchase intent**,
   and sends the same key on every retry of that purchase.
 - **Format:** 16 to 128 characters of `[A-Za-z0-9-]`. Short or guessable keys are rejected with 400.
+  The rule is enforced at the HTTP boundary **and** by the domain type `IdempotencyScope`, from one
+  shared pattern, so an oversized key can never be stored.
 - **Scope:** the key is unique per `(ticketTypeId, key)`. The same key on another ticket type is a
   different claim.
   - *Limitation:* there is no authentication, so keys cannot yet be scoped per caller. Once auth
@@ -152,7 +154,9 @@ Take ticket type 3 (capacity 5, none issued yet). The request is
 
 ### Key expiry (TTL)
 - Entries live for **24 hours** from `createdAt`, measured with an injected `java.time.Clock`.
-- Expired entries are evicted lazily when looked up, and swept when a new key is reserved.
+- An expired entry is evicted when its own key is next reserved, which is O(1). A full sweep of
+  other expired entries runs at most once per minute, so claims never pay an O(n) scan each.
+  *(Refined after the hygiene check; see RATIONALE.md §6.)*
 - After expiry, the same key counts as a new purchase. This is a documented trade-off: retries
   happen within seconds or minutes, and an unbounded store would grow forever.
 - A stale `IN_PROGRESS` entry, for example after a crash between reserve and complete, also expires
@@ -169,9 +173,12 @@ Take ticket type 3 (capacity 5, none issued yet). The request is
   from "a second purchase", and is the widely used industry pattern for payments.
 
 ## 7. Concurrency
-- The capacity rule is check-then-act, so it runs under a **per-ticket-type `ReentrantLock`**, held
-  in a `ConcurrentHashMap<Long, ReentrantLock>` inside `ClaimService`. Claims on different ticket
-  types do not block each other.
+- The capacity rule is check-then-act, so counting and appending run as **one atomic repository
+  operation**, `ClaimRepository.appendWithinCapacity(claim, capacity)`. It holds a per-ticket-type
+  `ReentrantLock`, like a database conditional insert. There is no other way to add a claim.
+  Claims on different ticket types do not block each other.
+- `ClaimService` still owns the rule: which capacity applies, and that "full" means 409
+  `SOLD_OUT`. *(Refined after the hygiene check; see RATIONALE.md §6.)*
 - **Lock order:** the idempotency reservation is lock-free (`putIfAbsent`) and always comes first.
   Then the single ticket-type lock is taken. No code path takes two locks, so deadlock is impossible.
 - The lock lives inside one JVM. Running several instances would need a database unique constraint
@@ -209,8 +216,8 @@ Take ticket type 3 (capacity 5, none issued yet). The request is
 | Layer | New class | Responsibility |
 |---|---|---|
 | Controller | `ClaimController` | Bind and validate the header and body, call the service, return 201 + Location / 200. No business rules |
-| Service | `ClaimService` | Existence checks, the idempotency state machine, the capacity rule under lock, cancellation, mapping to DTOs |
-| Repository | `ClaimRepository`, `IdempotencyRepository` | In-memory storage. Claims are never deleted |
+| Service | `ClaimService` | Existence checks, the idempotency state machine, the capacity rule (which capacity, sold out → 409), cancellation, mapping to DTOs |
+| Repository | `ClaimRepository`, `IdempotencyRepository` | In-memory storage. Atomic capacity-checked append. Claims are never deleted |
 | DTO | `ClaimRequest`, `ClaimResponse`, `ClaimTransitionResponse` | The contract. They expose no key, hash or lock state |
 
 Every collaborator is constructor-injected, and a `Clock` bean is injected for timestamps and TTL.

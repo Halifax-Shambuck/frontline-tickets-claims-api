@@ -6,19 +6,24 @@
 [INFO]   from pom.xml
 [INFO] --------------------------------[ jar ]---------------------------------
 [INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ events-api ---
+[INFO] Deleting C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets\target
+[INFO] 
 [INFO] --- resources:3.5.0:resources (default-resources) @ events-api ---
 [INFO] Copying 1 resource from src\main\resources to target\classes
 [INFO] Copying 0 resource from src\main\resources to target\classes
 [INFO] 
 [INFO] --- compiler:3.15.0:compile (default-compile) @ events-api ---
 [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 37 source files with javac [debug parameters release 21] to target\classes
 [INFO] 
 [INFO] --- resources:3.5.0:testResources (default-testResources) @ events-api ---
 [INFO] skip non existing resourceDirectory C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets\src\test\resources
 [INFO] 
 [INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ events-api ---
-[INFO] Nothing to compile - all classes are up to date.
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target\test-classes
 [INFO] 
 [INFO] --- surefire:3.5.6:test (default-test) @ events-api ---
 [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
@@ -27,10 +32,10 @@
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running com.frontline.tickets.ClaimApiTest
-09:27:18.171 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.frontline.tickets.ClaimApiTest]: ClaimApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-09:27:18.374 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.ClaimApiTest
-09:27:18.512 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.frontline.tickets.ClaimApiTest]: ClaimApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-09:27:18.518 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.ClaimApiTest
+09:55:35.056 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.frontline.tickets.ClaimApiTest]: ClaimApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:55:35.265 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.ClaimApiTest
+09:55:35.419 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.frontline.tickets.ClaimApiTest]: ClaimApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+09:55:35.425 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.ClaimApiTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -41,20 +46,20 @@
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:18.974Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:18.977Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:21.467Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:21.467Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:21.470Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
-2026-12-20T09:27:21.515Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 2.917 seconds (process running for 4.737)
-2026-12-20T09:27:21.522Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:21.522Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:35.970Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:35.973Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:39.141Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:39.141Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:39.145Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:39.185Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 3.659 seconds (process running for 6.3)
+2026-12-20T09:55:39.191Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:39.191Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
-OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
 WARNING: A Java agent has been loaded dynamically (C:\Users\HalifaxYeboah\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.15\byte-buddy-agent-1.18.15.jar)
 WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
 WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
 WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -65,14 +70,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:22.801Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:22.802Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:23.355Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:23.355Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:23.357Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
-2026-12-20T09:27:23.374Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.614 seconds (process running for 6.596)
-2026-12-20T09:27:23.375Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:23.376Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:40.912Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:40.913Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:41.780Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:41.780Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:41.781Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:41.798Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.942 seconds (process running for 8.913)
+2026-12-20T09:55:41.799Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:41.800Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -83,14 +88,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:23.466Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:23.466Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:23.959Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:23.959Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:23.960Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:23.972Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.535 seconds (process running for 7.194)
-2026-12-20T09:27:23.973Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:23.973Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:41.954Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:41.955Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:42.864Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:42.864Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:42.866Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:42.885Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 1.01 seconds (process running for 10.0)
+2026-12-20T09:55:42.887Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:42.887Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -101,14 +106,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:24.122Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:24.122Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:24.576Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:24.576Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:24.577Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:24.588Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.505 seconds (process running for 7.809)
-2026-12-20T09:27:24.588Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:24.589Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:43.071Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:43.072Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:43.601Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:43.602Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:43.603Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:43.616Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.588 seconds (process running for 10.731)
+2026-12-20T09:55:43.617Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:43.618Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -119,14 +124,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:24.670Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:24.671Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:25.102Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:25.103Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:25.104Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:25.113Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.476 seconds (process running for 8.334)
-2026-12-20T09:27:25.114Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:25.114Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:43.704Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:43.705Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:44.238Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:44.238Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:44.240Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:44.252Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.577 seconds (process running for 11.367)
+2026-12-20T09:55:44.253Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:44.253Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -137,14 +142,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:25.186Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:25.186Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:25.568Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:25.569Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:25.570Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:25.579Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.42 seconds (process running for 8.8)
-2026-12-20T09:27:25.579Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:25.579Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:44.325Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:44.325Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:44.822Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:44.823Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:44.824Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:44.837Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.554 seconds (process running for 11.952)
+2026-12-20T09:55:44.838Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:44.838Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -155,14 +160,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:25.644Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:25.645Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:26.003Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:26.003Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:26.004Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:26.012Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.397 seconds (process running for 9.233)
-2026-12-20T09:27:26.012Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:26.012Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:44.945Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:44.945Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:45.451Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:45.452Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:45.453Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:45.465Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.56 seconds (process running for 12.58)
+2026-12-20T09:55:45.466Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:45.467Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -173,14 +178,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:26.069Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:26.069Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:26.424Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:26.424Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:26.425Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:26.437Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.391 seconds (process running for 9.659)
-2026-12-20T09:27:26.438Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:26.438Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:45.533Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:45.533Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:45.956Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:45.956Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:45.957Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:45.969Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.464 seconds (process running for 13.084)
+2026-12-20T09:55:45.970Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:45.970Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -191,14 +196,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:26.489Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:26.489Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:26.849Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:26.849Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:26.850Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:26.857Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.389 seconds (process running for 10.078)
-2026-12-20T09:27:26.857Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:26.858Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:46.040Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:46.041Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:46.456Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:46.456Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:46.457Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:46.467Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.458 seconds (process running for 13.582)
+2026-12-20T09:55:46.468Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:46.468Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -209,14 +214,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:26.966Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:26.967Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:27.264Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:27.264Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:27.265Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:27.277Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.337 seconds (process running for 10.499)
-2026-12-20T09:27:27.278Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:27.278Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:46.527Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:46.527Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:46.986Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:46.986Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:46.988Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:46.998Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.5 seconds (process running for 14.113)
+2026-12-20T09:55:46.999Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:46.999Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -227,14 +232,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:27.369Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:27.369Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:27.699Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:27.699Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:27.700Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:27.709Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.362 seconds (process running for 10.931)
-2026-12-20T09:27:27.710Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:27.710Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:47.132Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:47.132Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:47.565Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:47.565Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:47.567Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:47.577Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.469 seconds (process running for 14.692)
+2026-12-20T09:55:47.578Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:47.578Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -245,14 +250,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:27.768Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:27.768Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:28.058Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:28.058Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:28.059Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:28.065Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.317 seconds (process running for 11.287)
-2026-12-20T09:27:28.065Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:28.066Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:47.713Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:47.713Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:48.136Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:48.136Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:48.138Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:48.147Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.476 seconds (process running for 15.262)
+2026-12-20T09:55:48.148Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:48.148Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -263,14 +268,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:28.126Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:28.128Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:28.424Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:28.425Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:28.426Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:28.432Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.326 seconds (process running for 11.653)
-2026-12-20T09:27:28.432Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:28.433Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:48.224Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:48.224Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:48.628Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:48.628Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:48.630Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:48.639Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.447 seconds (process running for 15.754)
+2026-12-20T09:55:48.639Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:48.640Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -281,14 +286,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:28.492Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:28.492Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:28.800Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:28.801Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:28.802Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:28.810Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.35 seconds (process running for 12.031)
-2026-12-20T09:27:28.811Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:28.811Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:48.713Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:48.714Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:49.212Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:49.212Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:49.214Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:49.226Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.537 seconds (process running for 16.34)
+2026-12-20T09:55:49.227Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:49.227Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -299,14 +304,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:28.861Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:28.861Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:29.128Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:29.128Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:29.128Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:29.133Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.291 seconds (process running for 12.355)
-2026-12-20T09:27:29.134Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:29.134Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:49.291Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:49.291Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:49.660Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:49.660Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:49.663Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:49.738Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.471 seconds (process running for 16.852)
+2026-12-20T09:55:49.738Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:49.739Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -317,14 +322,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:29.188Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:29.188Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:29.451Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:29.451Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:29.452Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:29.459Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.29 seconds (process running for 12.68)
-2026-12-20T09:27:29.459Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:29.460Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:49.810Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:49.810Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:50.129Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:50.130Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:50.131Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:50.137Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.349 seconds (process running for 17.252)
+2026-12-20T09:55:50.138Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:50.138Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -335,14 +340,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:29.504Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:29.504Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:29.779Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:29.780Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:29.781Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:29.798Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.312 seconds (process running for 13.02)
-2026-12-20T09:27:29.799Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:29.799Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:50.196Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:50.196Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:50.577Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:50.577Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:50.580Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 3 ms
+2026-12-20T09:55:50.592Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.419 seconds (process running for 17.707)
+2026-12-20T09:55:50.594Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:50.594Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -353,14 +358,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:29.843Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:29.843Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:30.071Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:30.071Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:30.072Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:30.077Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.256 seconds (process running for 13.298)
-2026-12-20T09:27:30.078Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:30.078Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:50.675Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:50.676Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:51.021Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:51.021Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:51.022Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:51.029Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.392 seconds (process running for 18.144)
+2026-12-20T09:55:51.030Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:51.030Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -371,14 +376,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:30.128Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:30.129Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:30.355Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:30.355Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:30.356Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:30.361Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.255 seconds (process running for 13.583)
-2026-12-20T09:27:30.362Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:30.362Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:51.081Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:51.081Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:51.389Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:51.389Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:51.391Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:51.398Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.342 seconds (process running for 18.513)
+2026-12-20T09:55:51.399Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:51.399Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -389,14 +394,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:30.414Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:30.415Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:30.646Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:30.646Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:30.647Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:30.651Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.257 seconds (process running for 13.873)
-2026-12-20T09:27:30.651Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:30.651Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:51.456Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:51.456Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:51.750Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:51.751Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:51.752Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:51.757Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.325 seconds (process running for 18.871)
+2026-12-20T09:55:51.757Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:51.757Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -407,14 +412,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:30.685Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:30.685Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:30.928Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:30.928Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:30.929Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:30.935Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.264 seconds (process running for 14.156)
-2026-12-20T09:27:30.935Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:30.935Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:51.815Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:51.815Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:52.112Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:52.113Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:52.114Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:52.121Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.324 seconds (process running for 19.236)
+2026-12-20T09:55:52.122Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:52.122Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -425,14 +430,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:30.982Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:30.983Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:31.198Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:31.198Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:31.199Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:31.203Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.237 seconds (process running for 14.425)
-2026-12-20T09:27:31.204Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:31.204Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:52.167Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:52.167Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:52.487Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:52.488Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:52.489Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:52.496Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.348 seconds (process running for 19.611)
+2026-12-20T09:55:52.497Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:52.497Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -443,14 +448,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:31.251Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:31.251Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:31.456Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:31.456Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:31.457Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:31.461Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.224 seconds (process running for 14.682)
-2026-12-20T09:27:31.461Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:31.461Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:52.543Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:52.543Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:52.831Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:52.831Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:52.832Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:52.839Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.316 seconds (process running for 19.954)
+2026-12-20T09:55:52.840Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:52.840Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -461,14 +466,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:31.497Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:31.497Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:31.714Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:31.714Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:31.715Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:31.721Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.239 seconds (process running for 14.942)
-2026-12-20T09:27:31.721Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:31.721Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:52.894Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:52.894Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:53.122Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:53.122Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:53.124Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:53.131Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.254 seconds (process running for 20.246)
+2026-12-20T09:55:53.131Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:53.131Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -479,14 +484,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:31.759Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:31.759Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:31.974Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:31.974Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:31.975Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:31.981Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.237 seconds (process running for 15.203)
-2026-12-20T09:27:31.981Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:31.981Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:53.173Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:53.173Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:53.587Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:53.587Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:53.589Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:53.597Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.441 seconds (process running for 20.712)
+2026-12-20T09:55:53.597Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:53.597Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -497,14 +502,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:32.075Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:32.075Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:32.304Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:32.304Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:32.305Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:32.310Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.266 seconds (process running for 15.532)
-2026-12-20T09:27:32.311Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:32.311Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:53.655Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:53.655Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:54.006Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:54.006Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:54.008Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:54.018Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.386 seconds (process running for 21.132)
+2026-12-20T09:55:54.018Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:54.018Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -515,14 +520,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:32.341Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:32.342Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:32.561Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:32.561Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:32.562Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:32.566Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.242 seconds (process running for 15.788)
-2026-12-20T09:27:32.566Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:32.566Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:54.127Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:54.127Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:54.438Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:54.438Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:54.439Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:54.448Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.344 seconds (process running for 21.562)
+2026-12-20T09:55:54.449Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:54.449Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -533,14 +538,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:32.593Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:32.593Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:32.771Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:32.772Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:32.772Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:32.777Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.198 seconds (process running for 15.999)
-2026-12-20T09:27:32.778Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:32.778Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:54.506Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:54.506Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:54.816Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:54.817Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:54.818Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:54.825Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.348 seconds (process running for 21.94)
+2026-12-20T09:55:54.825Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:54.825Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -551,14 +556,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:32.815Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:32.815Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:32.991Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:32.991Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:32.992Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:32.996Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.195 seconds (process running for 16.217)
-2026-12-20T09:27:32.996Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:32.996Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:54.858Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:54.859Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:55.074Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:55.075Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:55.076Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:55.083Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.245 seconds (process running for 22.198)
+2026-12-20T09:55:55.083Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:55.084Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -569,20 +574,38 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:33.025Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:33.025Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:33.199Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:33.199Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:33.200Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:33.203Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.191 seconds (process running for 16.425)
-2026-12-20T09:27:33.204Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:33.204Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
-[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.32 s -- in com.frontline.tickets.ClaimApiTest
+2026-12-20T09:55:55.125Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:55.125Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:55.351Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:55.351Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:55.352Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:55.358Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.249 seconds (process running for 22.472)
+2026-12-20T09:55:55.358Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:55.358Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.2)
+
+2026-12-20T09:55:55.404Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Starting ClaimApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:55.404Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:55.706Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:55.706Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:55.708Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:55:55.717Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.ClaimApiTest       : Started ClaimApiTest in 0.334 seconds (process running for 22.831)
+2026-12-20T09:55:55.717Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:55.717Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.99 s -- in com.frontline.tickets.ClaimApiTest
 [INFO] Running com.frontline.tickets.EventApiTest
-2026-12-20T09:27:33.220Z  INFO 14056 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.EventApiTest]: EventApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-20T09:27:33.222Z  INFO 14056 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.EventApiTest
-2026-12-20T09:27:33.223Z  INFO 14056 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.EventApiTest]: EventApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-20T09:27:33.225Z  INFO 14056 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.EventApiTest
+2026-12-20T09:55:55.743Z  INFO 20700 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.EventApiTest]: EventApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T09:55:55.746Z  INFO 20700 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.EventApiTest
+2026-12-20T09:55:55.748Z  INFO 20700 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.EventApiTest]: EventApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T09:55:55.750Z  INFO 20700 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.EventApiTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -593,14 +616,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:33.248Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:33.248Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:33.448Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:33.448Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:33.449Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:33.454Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.225 seconds (process running for 16.675)
-2026-12-20T09:27:33.454Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:33.454Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:55.786Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:55.787Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:56.059Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:56.059Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:56.060Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:56.068Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.314 seconds (process running for 23.182)
+2026-12-20T09:55:56.068Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:56.068Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -611,14 +634,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:33.480Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:33.480Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:33.660Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:33.660Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:33.660Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:33.664Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.198 seconds (process running for 16.886)
-2026-12-20T09:27:33.665Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:33.665Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:56.095Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:56.095Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:56.298Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:56.298Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:56.298Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-20T09:55:56.303Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.222 seconds (process running for 23.417)
+2026-12-20T09:55:56.303Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:56.303Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -629,14 +652,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:33.690Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:33.690Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:33.858Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:33.858Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:33.859Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:33.863Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.185 seconds (process running for 17.085)
-2026-12-20T09:27:33.864Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:33.864Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:56.335Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:56.335Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:56.588Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:56.588Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:56.589Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:56.596Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.277 seconds (process running for 23.711)
+2026-12-20T09:55:56.596Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:56.596Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -647,14 +670,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:33.887Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:33.887Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:34.066Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:34.066Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:34.066Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:34.071Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.196 seconds (process running for 17.292)
-2026-12-20T09:27:34.071Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:34.071Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:56.631Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:56.631Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:56.845Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:56.845Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:56.846Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:56.851Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.238 seconds (process running for 23.965)
+2026-12-20T09:55:56.851Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:56.851Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -665,26 +688,26 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:34.095Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:34.095Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:34.261Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:34.261Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:34.263Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:34.267Z  INFO 14056 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.186 seconds (process running for 17.489)
-2026-12-20T09:27:34.267Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:34.267Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.062 s -- in com.frontline.tickets.EventApiTest
+2026-12-20T09:55:56.883Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Starting EventApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:56.883Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:57.083Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:57.083Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:57.084Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:57.091Z  INFO 20700 --- [events-api] [           main] com.frontline.tickets.EventApiTest       : Started EventApiTest in 0.226 seconds (process running for 24.205)
+2026-12-20T09:55:57.091Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:57.091Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.367 s -- in com.frontline.tickets.EventApiTest
 [INFO] Running com.frontline.tickets.model.ClaimTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.frontline.tickets.model.ClaimTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in com.frontline.tickets.model.ClaimTest
 [INFO] Running com.frontline.tickets.model.IdempotencyScopeTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.frontline.tickets.model.IdempotencyScopeTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.frontline.tickets.model.IdempotencyScopeTest
 [INFO] Running com.frontline.tickets.model.RequestFingerprintTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in com.frontline.tickets.model.RequestFingerprintTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in com.frontline.tickets.model.RequestFingerprintTest
 [INFO] Running com.frontline.tickets.OpenApiSpecDriftTest
-2026-12-20T09:27:34.338Z  INFO 14056 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.OpenApiSpecDriftTest]: OpenApiSpecDriftTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-20T09:27:34.340Z  INFO 14056 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.OpenApiSpecDriftTest
-2026-12-20T09:27:34.341Z  INFO 14056 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.OpenApiSpecDriftTest]: OpenApiSpecDriftTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-20T09:27:34.344Z  INFO 14056 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.OpenApiSpecDriftTest
+2026-12-20T09:55:57.193Z  INFO 20700 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.OpenApiSpecDriftTest]: OpenApiSpecDriftTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T09:55:57.196Z  INFO 20700 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.OpenApiSpecDriftTest
+2026-12-20T09:55:57.198Z  INFO 20700 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.OpenApiSpecDriftTest]: OpenApiSpecDriftTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T09:55:57.200Z  INFO 20700 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.OpenApiSpecDriftTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -695,27 +718,27 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:34.361Z  INFO 14056 --- [events-api] [           main] c.f.tickets.OpenApiSpecDriftTest         : Starting OpenApiSpecDriftTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:34.362Z  INFO 14056 --- [events-api] [           main] c.f.tickets.OpenApiSpecDriftTest         : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:34.575Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:34.575Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:34.576Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:34.581Z  INFO 14056 --- [events-api] [           main] c.f.tickets.OpenApiSpecDriftTest         : Started OpenApiSpecDriftTest in 0.233 seconds (process running for 17.802)
-2026-12-20T09:27:34.581Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:34.581Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
-2026-12-20T09:27:35.291Z  INFO 14056 --- [events-api] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 700 ms
-[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 1.051 s -- in com.frontline.tickets.OpenApiSpecDriftTest
+2026-12-20T09:55:57.223Z  INFO 20700 --- [events-api] [           main] c.f.tickets.OpenApiSpecDriftTest         : Starting OpenApiSpecDriftTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:57.224Z  INFO 20700 --- [events-api] [           main] c.f.tickets.OpenApiSpecDriftTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:57.761Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:57.761Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:57.769Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 8 ms
+2026-12-20T09:55:57.786Z  INFO 20700 --- [events-api] [           main] c.f.tickets.OpenApiSpecDriftTest         : Started OpenApiSpecDriftTest in 0.582 seconds (process running for 24.901)
+2026-12-20T09:55:57.789Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:57.789Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:58.785Z  INFO 20700 --- [events-api] [           main] o.springdoc.api.AbstractOpenApiResource  : Init duration for springdoc-openapi is: 974 ms
+[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 1.723 s -- in com.frontline.tickets.OpenApiSpecDriftTest
 [INFO] Running com.frontline.tickets.repository.ClaimRepositoryTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.032 s -- in com.frontline.tickets.repository.ClaimRepositoryTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.038 s -- in com.frontline.tickets.repository.ClaimRepositoryTest
 [INFO] Running com.frontline.tickets.repository.IdempotencyRepositoryTest
-[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in com.frontline.tickets.repository.IdempotencyRepositoryTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.frontline.tickets.repository.IdempotencyRepositoryTest
 [INFO] Running com.frontline.tickets.service.ClaimServiceTest
-[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.084 s -- in com.frontline.tickets.service.ClaimServiceTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.frontline.tickets.service.ClaimServiceTest
 [INFO] Running com.frontline.tickets.TicketTypeApiTest
-2026-12-20T09:27:35.564Z  INFO 14056 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.TicketTypeApiTest]: TicketTypeApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-20T09:27:35.567Z  INFO 14056 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.TicketTypeApiTest
-2026-12-20T09:27:35.568Z  INFO 14056 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.TicketTypeApiTest]: TicketTypeApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-2026-12-20T09:27:35.569Z  INFO 14056 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.TicketTypeApiTest
+2026-12-20T09:55:59.073Z  INFO 20700 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.TicketTypeApiTest]: TicketTypeApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T09:55:59.076Z  INFO 20700 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.TicketTypeApiTest
+2026-12-20T09:55:59.077Z  INFO 20700 --- [events-api] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.frontline.tickets.TicketTypeApiTest]: TicketTypeApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T09:55:59.079Z  INFO 20700 --- [events-api] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.frontline.tickets.TicketsApiApplication for test class com.frontline.tickets.TicketTypeApiTest
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -726,14 +749,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:35.611Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:35.611Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:35.867Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:35.868Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:35.868Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:35.877Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.286 seconds (process running for 19.098)
-2026-12-20T09:27:35.877Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:35.877Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:59.131Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:59.131Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:59.440Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:59.441Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:59.442Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:59.452Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.348 seconds (process running for 26.567)
+2026-12-20T09:55:59.453Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:59.453Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -744,14 +767,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:35.915Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:35.916Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:36.141Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:36.141Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:36.141Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:36.146Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.254 seconds (process running for 19.368)
-2026-12-20T09:27:36.147Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:36.147Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:59.496Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:59.497Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:55:59.791Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:55:59.791Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:55:59.792Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:55:59.800Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.33 seconds (process running for 26.915)
+2026-12-20T09:55:59.801Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:55:59.801Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -762,14 +785,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:36.184Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:36.185Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:36.394Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:36.394Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:36.394Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:36.399Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.233 seconds (process running for 19.621)
-2026-12-20T09:27:36.399Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:36.399Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:55:59.843Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:55:59.844Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:56:00.155Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:56:00.156Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:56:00.158Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:56:00.168Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.344 seconds (process running for 27.282)
+2026-12-20T09:56:00.168Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:56:00.168Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -780,14 +803,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:36.428Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:36.428Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:36.628Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:36.628Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:36.630Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
-2026-12-20T09:27:36.637Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.226 seconds (process running for 19.859)
-2026-12-20T09:27:36.637Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:36.637Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:56:00.220Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:56:00.221Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:56:00.551Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:56:00.551Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:56:00.553Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:56:00.563Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.367 seconds (process running for 27.677)
+2026-12-20T09:56:00.563Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:56:00.563Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -798,14 +821,14 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:36.669Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:36.669Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:36.879Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:36.879Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:36.880Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
-2026-12-20T09:27:36.885Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.231 seconds (process running for 20.107)
-2026-12-20T09:27:36.885Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:36.885Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+2026-12-20T09:56:00.613Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:56:00.614Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:56:01.006Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:56:01.006Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:56:01.008Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-12-20T09:56:01.020Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.436 seconds (process running for 28.135)
+2026-12-20T09:56:01.021Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:56:01.021Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -816,25 +839,25 @@ WARNING: Dynamic loading of agents will be disallowed by default in a future rel
 
  :: Spring Boot ::                (v4.1.2)
 
-2026-12-20T09:27:36.911Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 14056 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
-2026-12-20T09:27:36.912Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
-2026-12-20T09:27:37.096Z  INFO 14056 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
-2026-12-20T09:27:37.096Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
-2026-12-20T09:27:37.096Z  INFO 14056 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
-2026-12-20T09:27:37.100Z  INFO 14056 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.205 seconds (process running for 20.322)
-2026-12-20T09:27:37.101Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
-2026-12-20T09:27:37.101Z  WARN 14056 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
-[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.551 s -- in com.frontline.tickets.TicketTypeApiTest
+2026-12-20T09:56:01.074Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Starting TicketTypeApiTest using Java 25.0.5.0.2 with PID 20700 (started by HalifaxYeboah in C:\Users\HalifaxYeboah\Desktop\1793518810658-3dce97e1\spring-web-b-frontline-tickets)
+2026-12-20T09:56:01.075Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T09:56:01.435Z  INFO 20700 --- [events-api] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-20T09:56:01.435Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-20T09:56:01.437Z  INFO 20700 --- [events-api] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-20T09:56:01.446Z  INFO 20700 --- [events-api] [           main] c.frontline.tickets.TicketTypeApiTest    : Started TicketTypeApiTest in 0.406 seconds (process running for 28.561)
+2026-12-20T09:56:01.446Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-12-20T09:56:01.446Z  WARN 20700 --- [events-api] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.396 s -- in com.frontline.tickets.TicketTypeApiTest
 [INFO] Running com.frontline.tickets.web.GlobalExceptionHandlerTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in com.frontline.tickets.web.GlobalExceptionHandlerTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.frontline.tickets.web.GlobalExceptionHandlerTest
 [INFO] 
 [INFO] Results:
 [INFO] 
-[INFO] Tests run: 122, Failures: 0, Errors: 0, Skipped: 1
+[INFO] Tests run: 135, Failures: 0, Errors: 0, Skipped: 1
 [INFO] 
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  23.566 s
-[INFO] Finished at: 2026-12-20T09:27:37Z
+[INFO] Total time:  37.413 s
+[INFO] Finished at: 2026-12-20T09:56:01Z
 [INFO] ------------------------------------------------------------------------

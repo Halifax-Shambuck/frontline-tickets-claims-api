@@ -125,3 +125,34 @@ All refinements are in the commit history and none changes the contract.
 - **`ErrorCode` carries its HTTP status,** so each code maps to exactly one status.
 - **The OpenAPI spec gets a fixed relative server and a title,** so the exported spec is identical
   wherever it is generated.
+
+### Hygiene review fixes
+Four findings from the professional hygiene check were fixed together. None changes the contract.
+
+1. **The capacity check is now atomic *in the repository*.** Before, `ClaimService` already
+   serialised count-then-append with a per-ticket-type lock, and a deliberate lock-removal test
+   proved it. But `countIssued` and `append` were separate public methods, so a future caller could
+   combine them unsafely.
+   - Now `ClaimRepository.appendWithinCapacity(claim, capacity)` is the **only** way to add a claim
+     (`append` is private). It counts and inserts under the ticket type's lock, like a database
+     `INSERT … WHERE count < capacity`.
+   - It returns `Optional.empty()` when full, a result object for an expected outcome. The service
+     turns that into 409 `SOLD_OUT`, so the service keeps the rule and the data owner guarantees
+     atomicity.
+   - With the lock deliberately removed, the concurrency tests fail 3 of 3 times.
+2. **Expiry no longer scans the whole key store on every claim.** The caller's own key is checked
+   for expiry in O(1) on every reserve, so correctness never depends on the sweep. The O(n) sweep
+   that reclaims other expired keys runs at most once per `SWEEP_INTERVAL` (1 minute). A
+   `compareAndSet` on the next-sweep time means only one caller per interval pays for it.
+3. **The domain enforces the key format.** `IdempotencyScope` now rejects any key that is not 16 to
+   128 characters of `[A-Za-z0-9-]`. Before, it only rejected blank keys and relied on the
+   controller.
+   - The pattern is one constant, `IdempotencyScope.KEY_PATTERN`. The controller's `@Pattern` and
+     the OpenAPI schema use it too, so the rule cannot drift.
+   - The cap bounds the memory each stored key can take.
+   - While here, an internal error message that printed the whole scope, **including the key**, was
+     changed to name only the ticket type, matching the rule that keys never reach logs.
+4. **The stored email is the canonical one.** `ClaimCommand.normalisedEmail()` (trimmed and
+   lowercased) now feeds **both** the retry fingerprint and the stored `buyerEmail`. Before, the
+   stored value kept the client's casing, so one buyer could be recorded as `Ama@Example.com` and
+   `ama@example.com`.
