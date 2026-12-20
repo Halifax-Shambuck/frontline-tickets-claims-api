@@ -74,7 +74,8 @@ class ClaimServiceTest {
         ClaimOutcome retry = service.claim(command(key, AMA));
 
         assertAll(
-                () -> assertEquals(first, assertInstanceOf(ClaimOutcome.Replayed.class, retry).claim()),
+                () -> assertEquals(first,
+                        assertInstanceOf(ClaimOutcome.Replayed.class, retry).claim()),
                 () -> assertEquals(1, claims.findByTicketTypeId(3L).size()),
                 () -> assertEquals(1L, claims.countIssued(3L)));
     }

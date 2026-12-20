@@ -19,7 +19,8 @@ public record Claim(Long id, Long eventId, Long ticketTypeId, String buyerEmail,
             throw new IllegalArgumentException("buyerEmail must not be blank");
         }
         if (history == null || history.isEmpty()) {
-            throw new IllegalArgumentException("history must contain at least the issue transition");
+            throw new IllegalArgumentException(
+                    "history must contain at least the issue transition");
         }
         history = List.copyOf(history);
     }

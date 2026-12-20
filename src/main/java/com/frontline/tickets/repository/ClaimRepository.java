@@ -22,7 +22,8 @@ public class ClaimRepository {
 
     public Claim append(Claim claim) {
         if (claim.id() != null) {
-            throw new IllegalArgumentException("A new claim must not have an id, got " + claim.id());
+            throw new IllegalArgumentException(
+                    "A new claim must not have an id, got " + claim.id());
         }
         Claim stored = claim.withId(sequence.incrementAndGet());
         store.put(stored.id(), stored);
