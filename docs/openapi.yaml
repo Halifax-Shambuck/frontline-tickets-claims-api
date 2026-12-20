@@ -1,0 +1,668 @@
+openapi: 3.1.0
+info:
+  title: Frontline Tickets API
+  description: "Events, ticket types (tiers) and retry-safe ticket claims. Errors\
+    \ share one shape, ApiError, whose `code` tells apart outcomes that share a status."
+  version: 1.1.0
+servers:
+- url: /
+tags:
+- name: Claims
+  description: "Claim tickets of a ticket type, safely under client retries"
+paths:
+  /api/events/{id}:
+    get:
+      tags:
+      - Events
+      summary: Fetch one event
+      operationId: get
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventResponse"
+        "404":
+          description: Unknown event. code = NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    put:
+      tags:
+      - Events
+      summary: Change an event
+      operationId: update
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventRequest"
+        required: true
+      responses:
+        "200":
+          description: The updated event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventResponse"
+        "400":
+          description: Invalid body; `fields` names each problem. code = VALIDATION_FAILED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: Unknown event. code = NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+      - Events
+      summary: Remove an event
+      operationId: delete
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "204":
+          description: Event removed
+        "404":
+          description: Unknown event. code = NOT_FOUND
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /api/events/{eventId}/ticket-types/{ticketTypeId}/claims/{claimId}/cancellation:
+    put:
+      tags:
+      - Claims
+      summary: Cancel a claim
+      description: "Sets the claim to CANCELLED and frees its seat for resale. The\
+        \ claim is never deleted: the cancellation is appended to its history. Idempotent:\
+        \ repeating it returns 200 with the same body and does not add another history\
+        \ entry, so no Idempotency-Key is needed."
+      operationId: cancel
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: ticketTypeId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: claimId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: "The claim, now CANCELLED"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaimResponse"
+        "404":
+          description: "Unknown event, ticket type (or a ticket type of another event),\
+            \ or claim. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /api/events/{eventId}/ticket-types/{id}:
+    get:
+      tags:
+      - Ticket types
+      summary: Fetch one ticket type
+      operationId: get_1
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The ticket type
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketTypeResponse"
+        "404":
+          description: "Unknown event, or a ticket type of another event. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    put:
+      tags:
+      - Ticket types
+      summary: Change a ticket type
+      operationId: update_1
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketTypeRequest"
+        required: true
+      responses:
+        "200":
+          description: The updated ticket type
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketTypeResponse"
+        "400":
+          description: Invalid body; `fields` names each problem. code = VALIDATION_FAILED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: "Unknown event, or a ticket type of another event. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    delete:
+      tags:
+      - Ticket types
+      summary: Remove a ticket type
+      description: Its claims are kept (history is never lost); the claim endpoints
+        for the removed type then answer 404.
+      operationId: delete_1
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "204":
+          description: Ticket type removed
+        "404":
+          description: "Unknown event, or a ticket type of another event. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /api/events:
+    get:
+      tags:
+      - Events
+      summary: List the events
+      operationId: list
+      responses:
+        "200":
+          description: All events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/EventResponse"
+    post:
+      tags:
+      - Events
+      summary: Add an event
+      operationId: create
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EventRequest"
+        required: true
+      responses:
+        "201":
+          description: Event created
+          headers:
+            Location:
+              description: URI of the event
+              style: simple
+              schema:
+                type: string
+                format: uri
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventResponse"
+        "400":
+          description: Invalid body; `fields` names each problem. code = VALIDATION_FAILED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /api/events/{eventId}/ticket-types:
+    get:
+      tags:
+      - Ticket types
+      summary: List an event's ticket types
+      operationId: list_1
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The event's ticket types
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TicketTypeResponse"
+        "404":
+          description: "Unknown event, or a ticket type of another event. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    post:
+      tags:
+      - Ticket types
+      summary: "Add a ticket type (a tier, such as standard or VIP)"
+      operationId: create_1
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketTypeRequest"
+        required: true
+      responses:
+        "201":
+          description: Ticket type created
+          headers:
+            Location:
+              description: URI of the ticket type
+              style: simple
+              schema:
+                type: string
+                format: uri
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketTypeResponse"
+        "400":
+          description: Invalid body; `fields` names each problem. code = VALIDATION_FAILED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: "Unknown event, or a ticket type of another event. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /api/events/{eventId}/ticket-types/{ticketTypeId}/claims:
+    get:
+      tags:
+      - Claims
+      summary: List a ticket type's claims
+      description: "The full claim history of the ticket type, oldest first, including\
+        \ cancelled claims. No Idempotency-Key needed: GET is safe."
+      operationId: list_2
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: ticketTypeId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: "Claims, oldest first"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClaimResponse"
+        "404":
+          description: "Unknown event, ticket type (or a ticket type of another event),\
+            \ or claim. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    post:
+      tags:
+      - Claims
+      summary: Claim a ticket
+      description: "Issues one ticket of the ticket type. Retry-safe: repeating the\
+        \ request with the same Idempotency-Key never issues a second ticket."
+      operationId: claim
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: ticketTypeId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: Idempotency-Key
+        in: header
+        description: Generated by the client once per purchase (a UUID is recommended)
+          and sent unchanged on every retry of that purchase. Unique per ticket type;
+          remembered for 24 hours.
+        required: true
+        schema:
+          type: string
+          maxLength: 128
+          minLength: 16
+          pattern: "[A-Za-z0-9-]{16,128}"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClaimRequest"
+        required: true
+      responses:
+        "201":
+          description: "Claim issued. Also returned, with the identical body and Location,\
+            \ when an earlier request with the same key and body already succeeded."
+          headers:
+            Idempotent-Replayed:
+              description: "Present, with the value true, only when this response\
+                \ replays an earlier identical request; absent on a newly issued claim."
+              style: simple
+              schema:
+                type: string
+                enum:
+                - "true"
+            Location:
+              description: URI of the claim
+              style: simple
+              schema:
+                type: string
+                format: uri
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaimResponse"
+        "400":
+          description: "Invalid body, or missing or malformed Idempotency-Key; `fields`\
+            \ names each problem. code = VALIDATION_FAILED"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "404":
+          description: "Unknown event, ticket type (or a ticket type of another event),\
+            \ or claim. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "409":
+          description: "code = SOLD_OUT: the ticket type has no capacity left (stop\
+            \ and tell the buyer). code = IDEMPOTENCY_KEY_IN_FLIGHT: the first request\
+            \ with this key is still running (retry the same key shortly)."
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: The key was already used with a different body. Use a new key
+            for a new claim. code = IDEMPOTENCY_KEY_REUSED
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+  /api/events/{eventId}/ticket-types/{ticketTypeId}/claims/{claimId}:
+    get:
+      tags:
+      - Claims
+      summary: Fetch one claim with its status history
+      operationId: get_2
+      parameters:
+      - name: eventId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: ticketTypeId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: claimId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: The claim
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClaimResponse"
+        "404":
+          description: "Unknown event, ticket type (or a ticket type of another event),\
+            \ or claim. code = NOT_FOUND"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+components:
+  schemas:
+    EventRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        venue:
+          type: string
+          minLength: 1
+        startsAt:
+          type: string
+          format: date-time
+      required:
+      - name
+      - startsAt
+      - venue
+    EventResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        venue:
+          type: string
+        startsAt:
+          type: string
+          format: date-time
+    ApiError:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+          format: int32
+        error:
+          type: string
+        message:
+          type: string
+        fields:
+          type: object
+          additionalProperties:
+            type: string
+        code:
+          type: string
+          enum:
+          - NOT_FOUND
+          - VALIDATION_FAILED
+          - SOLD_OUT
+          - IDEMPOTENCY_KEY_IN_FLIGHT
+          - IDEMPOTENCY_KEY_REUSED
+    ClaimResponse:
+      type: object
+      description: An issued ticket. Never deleted; status changes append to `history`.
+      properties:
+        id:
+          type: integer
+          format: int64
+        eventId:
+          type: integer
+          format: int64
+        ticketTypeId:
+          type: integer
+          format: int64
+        buyerEmail:
+          type: string
+        status:
+          type: string
+          description: "Current status: the last entry of `history`"
+          enum:
+          - ISSUED
+          - CANCELLED
+        claimedAt:
+          type: string
+          format: date-time
+          description: "When the ticket was issued: the first entry of `history`"
+        history:
+          type: array
+          description: "Every status change, oldest first; only ever grows"
+          items:
+            $ref: "#/components/schemas/ClaimTransitionResponse"
+    ClaimTransitionResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - ISSUED
+          - CANCELLED
+        at:
+          type: string
+          format: date-time
+    TicketTypeRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        price:
+          type: number
+          minimum: 0.00
+        capacity:
+          type: integer
+          format: int32
+          minimum: 1
+      required:
+      - name
+      - price
+    TicketTypeResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        eventId:
+          type: integer
+          format: int64
+        name:
+          type: string
+        price:
+          type: number
+        capacity:
+          type: integer
+          format: int32
+    ClaimRequest:
+      type: object
+      description: A request to claim one ticket
+      properties:
+        buyerEmail:
+          type: string
+          format: email
+          description: Buyer's email; compared case-insensitively for retries
+          example: ama@example.com
+          maxLength: 254
+          minLength: 0
+      required:
+      - buyerEmail
