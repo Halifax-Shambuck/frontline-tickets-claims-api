@@ -24,6 +24,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -145,6 +146,24 @@ public class ClaimController {
     public ClaimResponse get(@PathVariable Long eventId, @PathVariable Long ticketTypeId,
                              @PathVariable Long claimId) {
         return service.get(new TicketTypeRef(eventId, ticketTypeId), claimId);
+    }
+
+    @Operation(summary = "Cancel a claim",
+            description = "Sets the claim to CANCELLED and frees its seat for resale. The claim"
+                    + " is never deleted: the cancellation is appended to its history."
+                    + " Idempotent: repeating it returns 200 with the same body and does not"
+                    + " add another history entry, so no Idempotency-Key is needed.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "The claim, now CANCELLED",
+                    content = @Content(mediaType = JSON,
+                            schema = @Schema(implementation = ClaimResponse.class))),
+            @ApiResponse(responseCode = "404", description = NOT_FOUND,
+                    content = @Content(mediaType = JSON,
+                            schema = @Schema(implementation = ApiError.class)))})
+    @PutMapping("/{claimId}/cancellation")
+    public ClaimResponse cancel(@PathVariable Long eventId, @PathVariable Long ticketTypeId,
+                                @PathVariable Long claimId) {
+        return service.cancel(new TicketTypeRef(eventId, ticketTypeId), claimId);
     }
 
     private static URI locationOf(ClaimResponse claim) {

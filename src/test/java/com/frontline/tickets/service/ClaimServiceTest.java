@@ -17,6 +17,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -241,6 +242,67 @@ class ClaimServiceTest {
         assertAll(
                 () -> assertEquals(1, claims.findByTicketTypeId(3L).size()),
                 () -> assertEquals(1L, claims.countIssued(3L)));
+    }
+
+    @Test
+    void cancelAppendsACancelledTransitionAtTheCurrentTime() {
+        ClaimResponse issued = service.claim(command(newKey(), AMA)).claim();
+        clock.advance(Duration.ofMinutes(5));
+
+        ClaimResponse cancelled = service.cancel(CONFERENCE_PASS, issued.id());
+
+        assertAll(
+                () -> assertEquals(ClaimStatus.CANCELLED, cancelled.status()),
+                () -> assertEquals(NOW, cancelled.claimedAt()),
+                () -> assertEquals(2, cancelled.history().size()),
+                () -> assertEquals(NOW.plus(Duration.ofMinutes(5)),
+                        cancelled.history().get(1).at()),
+                () -> assertEquals(0L, claims.countIssued(3L)));
+    }
+
+    @Test
+    void repeatedCancelReturnsTheSameStateAndDoesNotGrowHistory() {
+        ClaimResponse issued = service.claim(command(newKey(), AMA)).claim();
+        ClaimResponse first = service.cancel(CONFERENCE_PASS, issued.id());
+        clock.advance(Duration.ofMinutes(5));
+
+        ClaimResponse repeat = service.cancel(CONFERENCE_PASS, issued.id());
+
+        assertAll(
+                () -> assertEquals(first, repeat),
+                () -> assertEquals(2, repeat.history().size()));
+    }
+
+    @Test
+    void cancellingFreesASeatOnASoldOutTicketType() {
+        fillConferencePass();
+        service.cancel(CONFERENCE_PASS, 1L);
+
+        ClaimOutcome resale = service.claim(command(newKey(), "late@example.com"));
+
+        assertAll(
+                () -> assertInstanceOf(ClaimOutcome.Issued.class, resale),
+                () -> assertEquals(CONFERENCE_PASS_CAPACITY, claims.countIssued(3L)),
+                () -> assertEquals(CONFERENCE_PASS_CAPACITY + 1,
+                        claims.findByTicketTypeId(3L).size()));
+    }
+
+    @Test
+    void cancellingAnotherTicketTypesClaimIsNotFound() {
+        ClaimResponse elsewhere =
+                service.claim(new ClaimCommand(new TicketTypeRef(1L, 1L), newKey(), AMA)).claim();
+
+        NotFoundException error = assertThrows(NotFoundException.class,
+                () -> service.cancel(CONFERENCE_PASS, elsewhere.id()));
+
+        assertAll(
+                () -> assertEquals("Claim 1 not found for ticket type 3", error.getMessage()),
+                () -> assertEquals(ClaimStatus.ISSUED, claims.findById(1L).orElseThrow().status()));
+    }
+
+    @Test
+    void cancellingAnUnknownClaimIsNotFound() {
+        assertThrows(NotFoundException.class, () -> service.cancel(CONFERENCE_PASS, 42L));
     }
 
     private void fillConferencePass() {

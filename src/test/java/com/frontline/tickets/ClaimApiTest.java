@@ -12,6 +12,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.json.JsonCompareMode;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -20,6 +21,8 @@ import java.util.UUID;
 import static org.hamcrest.Matchers.endsWith;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -111,10 +114,7 @@ class ClaimApiTest {
 
     @Test
     void claimingASoldOutTicketTypeIs409SoldOut() throws Exception {
-        for (int i = 0; i < CONFERENCE_PASS_CAPACITY; i++) {
-            claim(newKey(), "{\"buyerEmail\":\"buyer" + i + "@example.com\"}")
-                    .andExpect(status().isCreated());
-        }
+        fillConferencePass();
 
         claim(newKey(), AMA)
                 .andExpect(status().isConflict())
@@ -203,6 +203,99 @@ class ClaimApiTest {
         mockMvc.perform(get(uri))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.code").value("NOT_FOUND"));
+    }
+
+    @Test
+    void cancelReturns200WithTheClaimCancelled() throws Exception {
+        claim(newKey(), AMA);
+
+        mockMvc.perform(put(CLAIMS + "/1/cancellation"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.status").value("CANCELLED"))
+                .andExpect(jsonPath("$.history.length()").value(2))
+                .andExpect(jsonPath("$.history[0].status").value("ISSUED"))
+                .andExpect(jsonPath("$.history[1].status").value("CANCELLED"));
+    }
+
+    @Test
+    void repeatedCancelReturnsTheSame200BodyAndDoesNotGrowHistory() throws Exception {
+        claim(newKey(), AMA);
+        String first = mockMvc.perform(put(CLAIMS + "/1/cancellation"))
+                .andReturn().getResponse().getContentAsString();
+
+        mockMvc.perform(put(CLAIMS + "/1/cancellation"))
+                .andExpect(status().isOk())
+                .andExpect(content().json(first, JsonCompareMode.STRICT))
+                .andExpect(jsonPath("$.history.length()").value(2));
+
+        mockMvc.perform(get(CLAIMS + "/1")).andExpect(jsonPath("$.history.length()").value(2));
+    }
+
+    @Test
+    void cancelledClaimsStayInTheHistoryList() throws Exception {
+        claim(newKey(), AMA);
+        mockMvc.perform(put(CLAIMS + "/1/cancellation"));
+
+        mockMvc.perform(get(CLAIMS))
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].status").value("CANCELLED"));
+    }
+
+    @ParameterizedTest(name = "PUT {0} -> 404")
+    @ValueSource(strings = {CLAIMS + "/42/cancellation",
+            "/api/events/2/ticket-types/99/claims/1/cancellation"})
+    void cancellingAnUnknownClaimOrTicketTypeIs404(String uri) throws Exception {
+        mockMvc.perform(put(uri))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.code").value("NOT_FOUND"));
+    }
+
+    @Test
+    void cancellingOnASoldOutTicketTypeLetsANewBuyerClaim() throws Exception {
+        fillConferencePass();
+        claim(newKey(), AMA).andExpect(status().isConflict());
+
+        mockMvc.perform(put(CLAIMS + "/1/cancellation")).andExpect(status().isOk());
+
+        claim(newKey(), AMA)
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(CONFERENCE_PASS_CAPACITY + 1));
+        claim(newKey(), KOFI).andExpect(status().isConflict());
+    }
+
+    @Test
+    void capacityRaisedThroughTheExistingEndpointIsUsedByTheNextClaim() throws Exception {
+        fillConferencePass();
+
+        updateConferencePassCapacity(CONFERENCE_PASS_CAPACITY + 1);
+
+        claim(newKey(), AMA).andExpect(status().isCreated());
+        claim(newKey(), KOFI).andExpect(jsonPath("$.code").value("SOLD_OUT"));
+    }
+
+    @Test
+    void capacityLoweredBelowIssuedRefusesNewClaimsButKeepsExistingOnes() throws Exception {
+        fillConferencePass();
+
+        updateConferencePassCapacity(2);
+
+        claim(newKey(), AMA).andExpect(jsonPath("$.code").value("SOLD_OUT"));
+        mockMvc.perform(get(CLAIMS)).andExpect(jsonPath("$.length()").value(5));
+    }
+
+    private void fillConferencePass() throws Exception {
+        for (int i = 0; i < CONFERENCE_PASS_CAPACITY; i++) {
+            claim(newKey(), "{\"buyerEmail\":\"buyer" + i + "@example.com\"}")
+                    .andExpect(status().isCreated());
+        }
+    }
+
+    private void updateConferencePassCapacity(int capacity) throws Exception {
+        mockMvc.perform(put("/api/events/2/ticket-types/3").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Conference pass\",\"price\":300.00,\"capacity\":"
+                                + capacity + "}"))
+                .andExpect(status().isOk());
     }
 
     private ResultActions claim(String key, String body) throws Exception {

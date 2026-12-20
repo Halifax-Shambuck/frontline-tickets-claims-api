@@ -5,7 +5,12 @@ import com.frontline.tickets.model.ClaimStatus;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -15,6 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 class ClaimRepositoryTest {
 
     private static final Instant AT = Instant.parse("2026-12-20T10:00:00Z");
+    private static final int CONCURRENT_CALLERS = 20;
 
     private final ClaimRepository claims = new ClaimRepository();
 
@@ -59,7 +65,7 @@ class ClaimRepositoryTest {
         Claim toCancel = claims.append(issue(3L, "kofi@example.com"));
         claims.append(issue(1L, "other@example.com"));
 
-        claims.recordTransition(toCancel.cancel(AT.plusSeconds(60)));
+        claims.recordTransition(toCancel.id(), claim -> claim.cancel(AT.plusSeconds(60)));
 
         assertEquals(1L, claims.countIssued(3L));
     }
@@ -68,7 +74,7 @@ class ClaimRepositoryTest {
     void recordTransitionStoresTheExtendedHistory() {
         Claim issued = claims.append(issue(3L, "ama@example.com"));
 
-        claims.recordTransition(issued.cancel(AT.plusSeconds(60)));
+        claims.recordTransition(issued.id(), claim -> claim.cancel(AT.plusSeconds(60)));
 
         Claim stored = claims.findById(issued.id()).orElseThrow();
         assertAll(
@@ -79,10 +85,10 @@ class ClaimRepositoryTest {
     @Test
     void recordTransitionRefusesToRewriteHistory() {
         Claim issued = claims.append(issue(3L, "ama@example.com"));
-        claims.recordTransition(issued.cancel(AT.plusSeconds(60)));
+        claims.recordTransition(issued.id(), claim -> claim.cancel(AT.plusSeconds(60)));
 
         IllegalStateException error = assertThrows(IllegalStateException.class,
-                () -> claims.recordTransition(issued));
+                () -> claims.recordTransition(issued.id(), cancelled -> issued));
 
         assertAll(
                 () -> assertEquals("Claim 1 history may only grow", error.getMessage()),
@@ -92,12 +98,28 @@ class ClaimRepositoryTest {
 
     @Test
     void recordTransitionRefusesAnUnknownClaim() {
-        Claim unknown = issue(3L, "ama@example.com").withId(42L);
-
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class,
-                () -> claims.recordTransition(unknown));
+                () -> claims.recordTransition(42L, claim -> claim.cancel(AT)));
 
         assertEquals("Claim 42 does not exist", error.getMessage());
+    }
+
+    @Test
+    void concurrentCancellationsOfOneClaimAppendExactlyOneTransition() throws Exception {
+        Claim issued = claims.append(issue(3L, "ama@example.com"));
+        List<Callable<Claim>> cancellations = new ArrayList<>();
+        for (int i = 0; i < CONCURRENT_CALLERS; i++) {
+            Instant at = AT.plusSeconds(i + 1);
+            cancellations.add(() -> claims.recordTransition(issued.id(), c -> c.cancel(at)));
+        }
+
+        try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+            for (Future<Claim> result : executor.invokeAll(cancellations)) {
+                assertEquals(ClaimStatus.CANCELLED, result.get().status());
+            }
+        }
+
+        assertEquals(2, claims.findById(issued.id()).orElseThrow().history().size());
     }
 
     private static Claim issue(Long ticketTypeId, String email) {

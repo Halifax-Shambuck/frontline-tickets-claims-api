@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.UnaryOperator;
 
 /**
  * Append-only claim store: there is deliberately no delete, and a stored claim may only be
@@ -30,8 +31,10 @@ public class ClaimRepository {
         return stored;
     }
 
-    public Claim recordTransition(Claim updated) {
-        return store.compute(updated.id(), (id, current) -> requireExtension(current, updated));
+    // The transition is applied to the stored claim inside compute, so two concurrent status
+    // changes are serialised per claim and each sees the other's result.
+    public Claim recordTransition(Long id, UnaryOperator<Claim> transition) {
+        return store.compute(id, (key, current) -> applyTransition(key, current, transition));
     }
 
     public Optional<Claim> findById(Long id) {
@@ -52,12 +55,14 @@ public class ClaimRepository {
                 .count();
     }
 
-    private static Claim requireExtension(Claim current, Claim updated) {
+    private static Claim applyTransition(Long id, Claim current,
+                                         UnaryOperator<Claim> transition) {
         if (current == null) {
-            throw new IllegalArgumentException("Claim " + updated.id() + " does not exist");
+            throw new IllegalArgumentException("Claim " + id + " does not exist");
         }
+        Claim updated = transition.apply(current);
         if (!updated.extendsHistoryOf(current)) {
-            throw new IllegalStateException("Claim " + updated.id() + " history may only grow");
+            throw new IllegalStateException("Claim " + id + " history may only grow");
         }
         return updated;
     }

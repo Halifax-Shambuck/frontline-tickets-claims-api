@@ -18,6 +18,7 @@ import com.frontline.tickets.repository.IdempotencyRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.Clock;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -61,10 +62,21 @@ public class ClaimService {
     }
 
     public ClaimResponse get(TicketTypeRef ref, Long claimId) {
+        return toResponse(requireClaim(ref, claimId));
+    }
+
+    // Cancelling frees capacity (only ISSUED claims count) but never removes the claim, and a
+    // repeated cancellation returns the same state without growing the history.
+    public ClaimResponse cancel(TicketTypeRef ref, Long claimId) {
+        Claim claim = requireClaim(ref, claimId);
+        Instant at = clock.instant();
+        return toResponse(claims.recordTransition(claim.id(), current -> current.cancel(at)));
+    }
+
+    private Claim requireClaim(TicketTypeRef ref, Long claimId) {
         requireTicketType(ref);
         return claims.findById(claimId)
                 .filter(claim -> claim.ticketTypeId().equals(ref.ticketTypeId()))
-                .map(ClaimService::toResponse)
                 .orElseThrow(() -> new NotFoundException(
                         "Claim " + claimId + " not found for ticket type " + ref.ticketTypeId()));
     }
